@@ -1,26 +1,19 @@
-import operator
+import math
 import sys
 from collections import Counter
-from functools import reduce
 from pathlib import Path
 
 
-def solve(lines: list[str]) -> tuple[int, int]:
-    ids = [int(l) for l in lines]
-
-    def mult(xs):
-        return reduce(operator.mul, xs, 1)
-
+def solve(ids: list[str]) -> tuple[int, int]:
     counts = Counter(ids).most_common()
-    most_common = (c[0] for c in counts[:3])
-    least_common = (c[0] for c in counts[-3:])
+    most_common = (int(c[0]) for c in counts[:3])
+    least_common = (int(c[0]) for c in counts[-3:])
 
-    return mult(most_common), mult(least_common)
+    return math.prod(most_common), math.prod(least_common)
 
 
 def main():
-    path = sys.argv[1]
-    lines = Path(path).read_text().splitlines()
-    solution = solve(lines)
-    print("Most common: ", solution[0])
-    print("Least common: ", solution[1])
+    ids = Path(sys.argv[1]).read_text().splitlines()
+    part_one, part_two = solve(ids)
+    print("Most common: ", part_one)
+    print("Least common: ", part_two)
