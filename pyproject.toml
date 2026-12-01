@@ -1,0 +1,17 @@
+[project]
+name = "advent-of-code-2026"
+version = "0.1.0"
+description = "Advent of Code 2026"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+day-01 = "day_01:main"
+
+[build-system]
+requires = ["setuptools>=84"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
